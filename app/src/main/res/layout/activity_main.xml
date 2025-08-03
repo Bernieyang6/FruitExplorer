@@ -1,0 +1,615 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- 主要内容布局 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:background="#E8F5E8">
+
+        <!-- 第一页：语言选择界面 -->
+        <LinearLayout
+            android:id="@+id/language_selection_layout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="FruitExplorer"
+                android:textSize="36sp"
+                android:textStyle="bold"
+                android:textColor="#2E7D32"
+                android:layout_marginBottom="60dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Choose Your Language\n选择您的语言"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:textAlignment="center"
+                android:layout_marginBottom="40dp" />
+
+            <Button
+                android:id="@+id/btn_chinese"
+                android:layout_width="200dp"
+                android:layout_height="80dp"
+                android:text="中文"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="20dp"
+                android:backgroundTint="#4CAF50"
+                style="@style/Widget.Material3.Button" />
+
+            <Button
+                android:id="@+id/btn_english"
+                android:layout_width="200dp"
+                android:layout_height="80dp"
+                android:text="English"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:backgroundTint="#2196F3"
+                style="@style/Widget.Material3.Button" />
+
+        </LinearLayout>
+
+        <!-- 第二页：难度等级选择界面 -->
+        <LinearLayout
+            android:id="@+id/level_selection_layout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="FruitExplorer"
+                android:textSize="32sp"
+                android:textStyle="bold"
+                android:textColor="#2E7D32"
+                android:layout_marginBottom="40dp" />
+
+            <TextView
+                android:id="@+id/tv_level_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="选择难度等级"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="50dp" />
+
+            <Button
+                android:id="@+id/btn_level2"
+                android:layout_width="260dp"
+                android:layout_height="70dp"
+                android:text="🌱 2阶 (10种水果)"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="20dp"
+                android:backgroundTint="#8BC34A"
+                style="@style/Widget.Material3.Button" />
+
+            <Button
+                android:id="@+id/btn_level3"
+                android:layout_width="260dp"
+                android:layout_height="70dp"
+                android:text="🌿 3阶 (16种水果)"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="20dp"
+                android:backgroundTint="#FF9800"
+                style="@style/Widget.Material3.Button" />
+
+            <Button
+                android:id="@+id/btn_level4"
+                android:layout_width="260dp"
+                android:layout_height="70dp"
+                android:text="🌳 4阶 (24种水果)"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="30dp"
+                android:backgroundTint="#F44336"
+                style="@style/Widget.Material3.Button" />
+
+            <Button
+                android:id="@+id/btn_back_to_language"
+                android:layout_width="150dp"
+                android:layout_height="50dp"
+                android:text="返回"
+                android:textSize="16sp"
+                style="@style/Widget.Material3.Button.OutlinedButton" />
+
+        </LinearLayout>
+
+        <!-- 第三页：单词类型选择界面 -->
+        <LinearLayout
+            android:id="@+id/category_selection_layout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="FruitExplorer"
+                android:textSize="32sp"
+                android:textStyle="bold"
+                android:textColor="#2E7D32"
+                android:layout_marginBottom="40dp" />
+
+            <TextView
+                android:id="@+id/tv_category_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="选择单词类型"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="50dp" />
+
+            <Button
+                android:id="@+id/btn_fruit"
+                android:layout_width="260dp"
+                android:layout_height="70dp"
+                android:text="🍎 水果"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="20dp"
+                android:backgroundTint="#4CAF50"
+                style="@style/Widget.Material3.Button" />
+
+            <Button
+                android:id="@+id/btn_animal"
+                android:layout_width="260dp"
+                android:layout_height="70dp"
+                android:text="🐱 动物 (敬请期待)"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="20dp"
+                android:backgroundTint="#9E9E9E"
+                android:enabled="false"
+                style="@style/Widget.Material3.Button" />
+
+            <Button
+                android:id="@+id/btn_color"
+                android:layout_width="260dp"
+                android:layout_height="70dp"
+                android:text="🌈 颜色 (敬请期待)"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="20dp"
+                android:backgroundTint="#9E9E9E"
+                android:enabled="false"
+                style="@style/Widget.Material3.Button" />
+
+            <Button
+                android:id="@+id/btn_number"
+                android:layout_width="260dp"
+                android:layout_height="70dp"
+                android:text="🔢 数字 (敬请期待)"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="30dp"
+                android:backgroundTint="#9E9E9E"
+                android:enabled="false"
+                style="@style/Widget.Material3.Button" />
+
+            <Button
+                android:id="@+id/btn_back_to_level"
+                android:layout_width="150dp"
+                android:layout_height="50dp"
+                android:text="返回"
+                android:textSize="16sp"
+                style="@style/Widget.Material3.Button.OutlinedButton" />
+
+        </LinearLayout>
+
+        <!-- 第四页：学习模式选择界面 -->
+        <LinearLayout
+            android:id="@+id/mode_selection_layout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="FruitExplorer"
+                android:textSize="32sp"
+                android:textStyle="bold"
+                android:textColor="#2E7D32"
+                android:layout_marginBottom="40dp" />
+
+            <TextView
+                android:id="@+id/tv_mode_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="选择学习模式"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="50dp" />
+
+            <Button
+                android:id="@+id/btn_random_mode"
+                android:layout_width="260dp"
+                android:layout_height="80dp"
+                android:text="🎲 随机练习"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="30dp"
+                android:backgroundTint="#2196F3"
+                style="@style/Widget.Material3.Button" />
+
+            <Button
+                android:id="@+id/btn_manual_mode"
+                android:layout_width="260dp"
+                android:layout_height="80dp"
+                android:text="📝 手动选择"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="40dp"
+                android:backgroundTint="#FF9800"
+                style="@style/Widget.Material3.Button" />
+
+            <Button
+                android:id="@+id/btn_back_to_category"
+                android:layout_width="150dp"
+                android:layout_height="50dp"
+                android:text="返回"
+                android:textSize="16sp"
+                style="@style/Widget.Material3.Button.OutlinedButton" />
+
+        </LinearLayout>
+
+        <!-- 第五页：数量选择界面 -->
+        <LinearLayout
+            android:id="@+id/quantity_selection_layout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="FruitExplorer"
+                android:textSize="32sp"
+                android:textStyle="bold"
+                android:textColor="#2E7D32"
+                android:layout_marginBottom="40dp" />
+
+            <TextView
+                android:id="@+id/tv_quantity_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="选择练习数量"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="50dp" />
+
+            <Button
+                android:id="@+id/btn_10_words"
+                android:layout_width="200dp"
+                android:layout_height="60dp"
+                android:text="10 个单词"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="15dp"
+                android:backgroundTint="#4CAF50"
+                style="@style/Widget.Material3.Button" />
+
+            <Button
+                android:id="@+id/btn_20_words"
+                android:layout_width="200dp"
+                android:layout_height="60dp"
+                android:text="20 个单词"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="15dp"
+                android:backgroundTint="#2196F3"
+                style="@style/Widget.Material3.Button" />
+
+            <Button
+                android:id="@+id/btn_30_words"
+                android:layout_width="200dp"
+                android:layout_height="60dp"
+                android:text="30 个单词"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="15dp"
+                android:backgroundTint="#FF9800"
+                style="@style/Widget.Material3.Button" />
+
+            <Button
+                android:id="@+id/btn_all_words"
+                android:layout_width="200dp"
+                android:layout_height="60dp"
+                android:text="全部单词"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="30dp"
+                android:backgroundTint="#9C27B0"
+                style="@style/Widget.Material3.Button" />
+
+            <Button
+                android:id="@+id/btn_back_to_mode"
+                android:layout_width="150dp"
+                android:layout_height="50dp"
+                android:text="返回"
+                android:textSize="16sp"
+                style="@style/Widget.Material3.Button.OutlinedButton" />
+
+        </LinearLayout>
+
+        <!-- 第六页：手动选择界面 -->
+        <LinearLayout
+            android:id="@+id/manual_selection_layout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:visibility="gone"
+            android:padding="16dp">
+
+            <!-- 顶部标题 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="20dp">
+
+                <TextView
+                    android:id="@+id/tv_manual_title"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="手动选择单词"
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    android:textColor="#2E7D32" />
+
+                <Button
+                    android:id="@+id/btn_back_to_mode_from_manual"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:text="返回"
+                    android:textSize="14sp"
+                    style="@style/Widget.Material3.Button.OutlinedButton" />
+
+            </LinearLayout>
+
+            <!-- 单词列表 -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recycler_view_words"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:background="#FFFFFF"
+                android:padding="8dp" />
+
+            <!-- 底部确认按钮 -->
+            <Button
+                android:id="@+id/btn_confirm_selection"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:text="开始学习"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:layout_marginTop="16dp"
+                android:backgroundTint="#4CAF50"
+                android:enabled="false"
+                style="@style/Widget.Material3.Button" />
+
+        </LinearLayout>
+
+        <!-- 第七页：学习界面 -->
+        <LinearLayout
+            android:id="@+id/learning_layout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <!-- 顶部信息栏 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:padding="16dp"
+                android:background="#C8E6C9"
+                android:layout_marginBottom="16dp">
+
+                <TextView
+                    android:id="@+id/tv_level_info"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="🌱 2阶难度"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tv_progress"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="1 / 10"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:layout_marginEnd="16dp" />
+
+                <TextView
+                    android:id="@+id/tv_mistakes"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="❌ 错误: 0"
+                    android:textSize="16sp"
+                    android:textColor="#D32F2F" />
+
+                <Button
+                    android:id="@+id/btn_back_to_menu"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:text="返回"
+                    android:textSize="12sp"
+                    android:layout_marginStart="16dp"
+                    style="@style/Widget.Material3.Button.OutlinedButton" />
+
+            </LinearLayout>
+
+            <!-- 卡片区域 -->
+            <androidx.viewpager2.widget.ViewPager2
+                android:id="@+id/view_pager"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <!-- 底部按钮 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:padding="16dp">
+
+                <Button
+                    android:id="@+id/btn_dont_know"
+                    android:layout_width="0dp"
+                    android:layout_height="60dp"
+                    android:layout_weight="1"
+                    android:text="❌ 不认识"
+                    android:textSize="16sp"
+                    android:layout_marginEnd="16dp"
+                    android:backgroundTint="#FF5722"
+                    style="@style/Widget.Material3.Button" />
+
+                <Button
+                    android:id="@+id/btn_know"
+                    android:layout_width="0dp"
+                    android:layout_height="60dp"
+                    android:layout_weight="1"
+                    android:text="✅ 认识"
+                    android:textSize="16sp"
+                    android:backgroundTint="#4CAF50"
+                    style="@style/Widget.Material3.Button" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- 第八页：完成界面 -->
+        <LinearLayout
+            android:id="@+id/completion_layout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:visibility="gone"
+            android:padding="20dp">
+
+            <ImageView
+                android:layout_width="180dp"
+                android:layout_height="180dp"
+                android:src="@drawable/well_done"
+                android:scaleType="centerInside"
+                android:layout_marginBottom="24dp" />
+
+            <TextView
+                android:id="@+id/tv_final_score"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🏆 完成！"
+                android:textSize="28sp"
+                android:textStyle="bold"
+                android:textColor="#2E7D32"
+                android:layout_marginBottom="16dp" />
+
+            <TextView
+                android:id="@+id/tv_final_mistakes"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="❌ 错误数量: 0"
+                android:textSize="18sp"
+                android:layout_marginBottom="40dp" />
+
+            <!-- 按钮容器 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center">
+
+                <!-- 第一行：返回主页 和 重新开始 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center"
+                    android:layout_marginBottom="16dp">
+
+                    <Button
+                        android:id="@+id/btn_back_to_home"
+                        android:layout_width="0dp"
+                        android:layout_height="60dp"
+                        android:layout_weight="1"
+                        android:text="🏠 返回主页"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:layout_marginEnd="8dp"
+                        android:backgroundTint="#607D8B"
+                        style="@style/Widget.Material3.Button" />
+
+                    <Button
+                        android:id="@+id/btn_restart"
+                        android:layout_width="0dp"
+                        android:layout_height="60dp"
+                        android:layout_weight="1"
+                        android:text="🔄 重新开始"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:layout_marginStart="8dp"
+                        android:backgroundTint="#2196F3"
+                        style="@style/Widget.Material3.Button" />
+
+                </LinearLayout>
+
+                <!-- 第二行：练错的 -->
+                <Button
+                    android:id="@+id/btn_practice_wrong"
+                    android:layout_width="280dp"
+                    android:layout_height="60dp"
+                    android:text="📚 练错的 (0)"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:backgroundTint="#FF9800"
+                    android:visibility="gone"
+                    style="@style/Widget.Material3.Button" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- 欢迎界面 - 覆盖在最上层 -->
+    <include
+        android:id="@+id/welcome_screen"
+        layout="@layout/welcome_screen"
+        android:visibility="visible" />
+
+</FrameLayout>
